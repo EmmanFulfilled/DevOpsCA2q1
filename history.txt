@@ -1,0 +1,598 @@
+    1  git checkout test
+    2  nano .github/workflows/basictests.yml
+    3  git commit -am "Run workflow on main and test, update FAIL test for 20 char limit"
+    4  git push
+    5  gh run list
+    6  git push -u origin test
+    7  gh run list
+    8  git show --stat HEAD
+    9  git show HEAD
+   10  nano .github/workflows/basictests.yml
+   11  git commit -am "Run workflow on main and test branches"
+   12  git push
+   13  gh run list
+   14  gh run view 42615891994 --log-failed
+   15  cat validate-data.sh
+   16  nano validate-data.sh
+   17  git commit -am "Set name limit to 20 and number limit to 10"
+   18  git push
+   19  gh run list
+   20  gh run view 42616217174 --log
+   21  history
+   22  history > history.txt
+   23  nano history.txt   # remove anything not from lab9
+   24  rm history.txt
+   25  history | awk '$1>=451 && $1<=539' 
+   26  history | awk '$1>=451 && $1<=539' > history.txt
+   27  git status
+   28  git checkout main
+   29  git add history.txt
+   30  git commit -m "Add lab9 command history"
+   31  git push
+   32  git push origin main
+   33  git status
+   34  git checkout test
+   35  git statusd
+   36  git status
+   37  nano history,txt
+   38  nano history.txt
+   39  l
+   40  history | awk '$1>=451 && $1<=539' > history.txt
+   41  l
+   42  git add history.txt
+   43  git commit -m "Add lab9 command history"
+   44  git push
+   45  gh run list
+   46  gh issue list
+   47  gh close 4
+   48  gh issue close 4
+   49  gh issue close 1
+   50  git status
+   51  l
+   52  cd database26
+   53  l
+   54  docker run --name redis-tutorial -p 6379:6379 -d redis:latest
+   55  docker exec -it redis-tutorial redis-cli
+   56  docker stop redis-tutorial
+   57  docker rm redis-tutorial
+   58  l
+   59  cd database
+   60  cd database26
+   61  ls
+   62  mkdir ca2; cd ca2
+   63  git init
+   64  cd ..
+   65  cp install.sh /ca2
+   66  cp install.sh /./ca2
+   67  cp install.sh ca2
+   68  cd ca2
+   69  ls
+   70  history
+   71  gh repo create dbca2 --private
+   72  bash install.sh
+   73  cd ..
+   74  l
+   75  cp mongodb-mongosh_2.12.0_amd64.deb ca2
+   76  cd ca2
+   77  l
+   78  mongosh "mongodb+srv://cluster0.yir3gzu.mongodb.net/" --apiVersion 1 --username emmanfulfilled_db_user
+   79  mkdir scripts; cd scripts
+   80  nano 01_create.js
+   81  nano 02_populate.js
+   82  git status
+   83  git checkout -b main
+   84  git add  ../install.sh
+   85  git commit -m "install package for mongodb"
+   86  git push origin main
+   87  git remote add origin git@github.com:EmmanFulfilled/dbca2.git
+   88  git push origin main
+   89  git add ../mongodb-mongosh_2.12.0_amd64.deb
+   90  git commit -m "mongodb setup"
+   91  git push origin main
+   92  git status
+   93  git add .
+   94  git commit -m "needs"
+   95  git push
+   96  git push origin main
+   97  ls
+   98  l
+   99  cd devops26; mkdir week10; cd week10
+  100  pwd
+  101  l
+  102  tar xvf doc.tar
+  103  cd docker-bash
+  104  l
+  105  cat dockerfile
+  106  cat hellow.sh
+  107  docker build -t bash .
+  108  docker run -t bash
+  109  date
+  110  cd ..
+  111  cd docker-your-bash
+  112  l
+  113  cat urhellow.sh
+  114  docker build -t ur-bash .
+  115  l
+  116  nano dockerfile
+  117  docker build -t ur-bash .
+  118  docker run -t ur-bash .
+  119  cat dockerfile
+  120  docker build -t ur-bash .
+  121  docker run -t ur-bash
+  122  docker images
+  123  date
+  124  cd ..
+  125  l
+  126  ls -l
+  127  cd docker-py2test
+  128  l
+  129  cat main.py
+  130  cat dockerfile
+  131  docker build -t main-bash .
+  132  docker run -t main-bash .
+  133  docker build -t py2test .
+  134  docker run -t main-bash
+  135  docker build -t py2test .
+  136  docker run -t py2test
+  137  l
+  138  cd ..
+  139  l
+  140  cd docker-py3test
+  141  l
+  142  cat main.py
+  143  nano dockerfile
+  144  docker build -t py3test .
+  145  docker run -t py3test 
+  146  docker ps -a
+  147  docker images
+  148  cd devops26
+  149  l
+  150  cd weeek10
+  151  l
+  152  cd week10
+  153  l
+  154  cd devops26
+  155  cd week10
+  156  docker run -it --name deb debian bash
+  157  docker images
+  158  exit
+  159  exit
+  160  docker run -it --name fed fedora bash
+  161  docker run -it --name ubu ubuntu bash
+  162  docker images
+  163  docker ps -a
+  164  docker rm -f ubu fed deb
+  165  docker ps -a
+  166  docker images
+  167  l
+  168  cd database26
+  169  l
+  170  cd database26
+  171  docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+  172  docker logs cassandra-lab | grep "Startup complete"
+  173  docker logs cassandra-lab 2>&1 | grep "Startup complete"
+  174  docker exec -it cassandra-lab cqlsh
+  175  docker imagaes
+  176  docker images
+  177  docker rm -f cassandra-lab
+  178  docker images
+  179  docker rm -f cassandra-lab
+  180  docker run --name cassandra-lab -p 9042:9042 -e MAX_HEAP_SIZE=512M -e HEAP_NEWSIZE=128M -d cassandra:latest
+  181  docker rm -f cassandra-lab
+  182  docker images
+  183  l
+  184  cd devops26
+  185  l
+  186  git clone git@github.com:EmmanFulfilled/lab11.git
+  187  cd lab11
+  188  git init
+  189  nano index.html
+  190  nano .github/workflows/cicd.yml
+  191  l
+  192  mkdir .github
+  193  cd .github
+  194  mkdir workflows; cd workflows
+  195  nano cicd.yml
+  196  ~
+  197  cd ~
+  198  cd devops
+  199  cd lab11
+  200  cd devops26
+  201  cd lab11
+  202  l
+  203  git status
+  204  git add index.html
+  205  git commit -m "index commit"
+  206  git push origin main
+  207  git status
+  208  git add .
+  209  git commit -m "cicd v1"; git push origin main
+  210  nano index.html
+  211  git status
+  212  git add .; git commit -am "cicd v2"; git push origin main
+  213  nano index.html
+  214  git add .; git commit -am "cicd v3"; git push origin main
+  215  nano .github/workflows/cicd.yml
+  216  nano .github/workflows/ci.yml
+  217  git add .; git commit -m "split html and bash workflows"; git push origin main
+  218  nano hello.sh
+  219  git add .; git commit -m "bash file v1"; git push origin main
+  220  nano hello.sh
+  221  git add .; git commit -am "bash file v2"; git push origin main
+  222  nano index.html
+  223  git add .
+  224  git status
+  225  git commit -am "change hello in index.html"; git push origin main
+  226  git mv .github/workflows/ci.yml .github/workflows/bash-ci.yml; git commit -am "split html and bash workflows (fixed)"; git push origin main
+  227  nano hello.sh
+  228  git status
+  229  git add .
+  230  git commit -am "bash file v3"; git push origin main
+  231  tree
+  232  trees
+  233  sudo apt update && sudo apt install -y tree
+  234  tree
+  235  cd .
+  236  tree
+  237  cd .github
+  238  l
+  239  cd workflows
+  240  tree
+  241  cd ..
+  242  tree
+  243  nano .github/workflows/cicd.yml
+  244  git status
+  245  nano hello.sh
+  246  nano index.html
+  247  git status
+  248  git mv .github/workflows/ci.yml .github/workflows/bash-ci.yml
+  249  cat > .github/workflows/cicd.yml <<'EOF'
+  250  name: HTML CI/CD Pipeline
+  251  on:
+  252    push:
+  253      branches: [main]
+  254      paths:
+  255        - '**.html'
+  256    workflow_dispatch:
+  257  permissions:
+  258    contents: read
+  259    pages: write
+  260    id-token: write
+  261  concurrency:
+  262    group: pages
+  263    cancel-in-progress: false
+  264  jobs:
+  265    ci-html:
+  266      runs-on: ubuntu-latest
+  267      steps:
+  268        - name: Checkout code
+  269          uses: actions/checkout@v4
+  270        - name: Validate HTML syntax
+  271          uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  272          with:
+  273            root: ./
+  274    cd-deploy:
+  275      needs: ci-html
+  276      runs-on: ubuntu-latest
+  277      environment:
+  278        name: github-pages
+  279        url: ${{ steps.deployment.outputs.page_url }}
+  280      steps:
+  281        - name: Checkout code
+  282          uses: actions/checkout@v4
+  283        - name: Setup Pages
+  284          uses: actions/configure-pages@v5
+  285        - name: Upload site artifact
+  286          uses: actions/upload-pages-artifact@v3
+  287          with:
+  288            path: ./
+  289        - name: Deploy to GitHub Pages
+  290          id: deployment
+  291          uses: actions/deploy-pages@v4
+  292  EOF
+  293  l
+  294  grep -n "cd-deploy\|needs" .github/workflows/cicd.yml
+  295  git add .github/workflows/cicd.yml && git commit -m "fix cicd.yml job names" && git push origin main
+  296  cat > hello.sh <<'EOF'
+  297  #!/bin/bash
+  298  if [ $# -eq 1 ]
+  299  then
+  300    echo "hi $1"
+  301  else
+  302    echo "need name as param"
+  303  fi
+  304  EOF
+  305  git add hello.sh && git commit -m "bash file v4" && git push origin main
+  306  sed -i 's|<h1>.*</h1>|<h1>Hello AGAIN AGAIN from CD lab</h1>|' index.html && git add index.html && git commit -m "change hello in index.html" && git push origin main
+  307  sed -i '2i # greet the user by name' hello.sh && sed -i 's|<h1>.*</h1>|<h1>Hello from BOTH files test</h1>|' index.html && git diff
+  308  git add hello.sh index.html && git commit -m "edit both test" && git push origin main
+  309  history | grep history
+  310  history
+  311  clear
+  312  history | grep history
+  313  history | awk '$1>=504 && $1<=575' > history.txt
+  314  git status
+  315  l
+  316  git add .
+  317  gti commit -m "lab commands"; git push origin main
+  318  git commit -m "lab commands"; git push origin main
+  319  mkdir devfest; cd devfest
+  320  git clone https://github.com/pattyneta/devfest-ireland-26.git
+  321  cd devfest-ireland-26
+  322  ls
+  323  node server.js
+  324  cat server.js
+  325  ls
+  326  node server.js
+  327  npx modern-web-guidance@latest install
+  328  node server.js
+  329  cat shop/webmcp.js
+  330  nano shop/webmcp.js
+  331  node server.js
+  332  nano shop/webmcp.js
+  333  node server.js
+  334  nano shop/webmcp.js
+  335  node server.js
+  336  npx modern-web-guidance@latest install
+  337  nano shop/webmcp.js
+  338  node server.js
+  339  cd devfest
+  340  cd *
+  341  l
+  342  nano shop/webmcp.js
+  343  nano shop/index.html
+  344  nano shop/webmcp.js
+  345  cd database26
+  346  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  347  couchbase:latest
+  348  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  349  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  350  docker exec -it cb-lab curl -s -u Administrator:password http://localhost:8091/pools/default/buckets | grep -o '"name":"[^"]*"'
+  351  docker exec -it cb-lab curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8091/pools/default/buckets
+  352  docker exec -it cb-lab couchbase-cli reset-admin-password --new-password password
+  353  docker exec -it cb-lab curl -s -u Administrator:password http://localhost:8091/pools/default/buckets | grep -o '"name":"[^"]*"'
+  354  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+  355  Administrator -P password --scope inventory --collection hotel
+  356  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+  357  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  358  docker exec -it cb-lab curl -s -o /dev/null -w "%{http_code}\n" -u CloudLab:password http://localhost:8091/pools/default/buckets
+  359  docker exec -it cb-lab curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8091/pools/default/buckets
+  360  docker exec -it cb-lab couchbase-cli reset-admin-password --new-password Password123
+  361  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u CloudLab -P password --scope=inventory --collection=hotel
+  362  docker exec -it cb-lab curl -s -u Administrator:Password123 http://localhost:8091/pools/default/buckets | grep -o '"name":"[^"]*"'
+  363  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P Password123 --scope=inventory --collection=hotel
+  364  docker exec -it cb-lab cbc create hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P Password123 --scope=inventory --collection=hotel -V '{"type":"hotel","name":"Tallaght Hotel","city":"Dublin","country":"Ireland"}'
+  365  docker exec -it cb-lab couchbase-cli reset-admin-password --new-password password
+  366  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  367  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View
+  368  Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --
+  369  collection hote
+  370  c
+  371  docker exec -i cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory -- collection hotel
+  372  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  373  docker exec -i cb-lab cbc upsert hotel_dublin_02 \-V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' \-U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  374  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  375  Show help
+  376  docker exec -i cb-lab cbc create hotel_dublin_02 -M upsert -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  377  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  378  c
+  379  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  380  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  381  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  382  docker exec -it cb-lab cbq -u Administrator -p password -s "DELETE FROM \`travel-sample\`.inventory.hotel USE KEYS 'hotel_dublin_02' RETURNING META().id AS deleted_id;"
+  383  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  384  docker exec -it cb-lab cbq -u Administrator -p password -s "SELECT name FROM \`travel-
+  385  sample\`.inventory.hotel WHERE city = 'Dublin';"
+  386  docker exec -it cb-lab cbq -u Administrator -p password -s "SELECT name FROM \`travel-sample\`.inventory.hotel WHERE city = 'Dublin';"
+  387  docker rm -f cb-lab
+  388  daTE
+  389  date
+  390  l
+  391  cd database26
+  392  l
+  393  cd ca2
+  394  l
+  395  cd scripts
+  396  l
+  397  nano 03_queries.js
+  398  git init
+  399  cd ..
+  400  git init
+  401  git status
+  402  git commit -a -m "queries"
+  403  git  -a -m "queries"
+  404  git -a -m "queries"
+  405  git commit -a -m "queries"
+  406  git add .
+  407  git commit -m "queries"
+  408  git push
+  409  git push origin main
+  410  cd database26
+  411  cd ca2
+  412  l
+  413  docker ps
+  414  docker run -d --name mongo -p 27017:27017 -v "$PWD/scripts:/scripts" mongo:latest
+  415  docker ps
+  416  docker exec mongo ls /scripts
+  417  docker exec mongo mongod --version
+  418  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  419  docker exec mongo mongosh cinema_ca2 /scripts/02_populate.js
+  420  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js | tee results.txt
+  421  l
+  422  cat results.tct
+  423  cat results.txt
+  424  cd scripts
+  425  l
+  426  nano 03_queries.js
+  427  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  428  docker exec mongo mongosh cinema_ca2 /scripts/02_populate.js
+  429  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js | tee results.txt
+  430  cd ..
+  431  cd scripts
+  432  l
+  433  cat results.txt
+  434  rm results.txt
+  435  l
+  436  cd ..
+  437  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  438  docker exec mongo mongosh cinema_ca2 /scripts/02_populate.js
+  439  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js | tee results.txt
+  440  cat results.txt
+  441  l
+  442  cd database26
+  443  cd ca2
+  444  l
+  445  pwd
+  446  cd database26
+  447  cd ca2
+  448  cat result*
+  449  cd database26
+  450  l
+  451  cd ca2
+  452  ls
+  453  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  454  docker ps
+  455  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  456  ls
+  457  cd scripts; ls; cd ..
+  458  docker exec mongo mongosh --eval "db.version()"
+  459  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  460  docker rm -f mongo
+  461  docker run -d --name mongo -p 27017:27017 -v ~/database26/ca2/scripts:/scripts mongo
+  462  docker exec mongo ls /scripts
+  463  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  464  docker exec mongo mongosh cinema_ca2 /scripts/02_populate.js
+  465  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js > results.txt
+  466  cat result.txt
+  467  cat resultx.txt
+  468  cat results.txt
+  469  pwd
+  470  docker rm -f mongo
+  471  docker ps
+  472  c
+  473  cd ..
+  474  ls
+  475  cd databse26
+  476  cd database26
+  477  cls
+  478  ls
+  479  cd ca2
+  480  ls 
+  481  cd scripts; ls; cd ..
+  482  docker ps
+  483  docker run -d --name mongo -p 27017:27017 -v ~/database26/ca2/scripts:/scripts mongo
+  484  docker ps
+  485  docker exec mongo mongosh cinema_ca2 /scripts/01_create.js
+  486  docker exec mongo mongosh cinema_ca2 /scripts/02_populate.js
+  487  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js 
+  488  c
+  489  docker exec mongo mongosh cinema_ca2 /scripts/03_queries.js 
+  490  ls
+  491  cd devops26
+  492  l
+  493  mkdir ca2; cd ca2
+  494  ls
+  495  git init
+  496  git status
+  497  cd ..
+  498  git init
+  499  git status
+  500  ls
+  501  git add README.md
+  502  git commit -m "first commit"
+  503  git branch -M main
+  504  git remote add origin https://github.com/EmmanFulfilled/devops26.git
+  505  git push -u origin main
+  506  git remote add origin https://github.com/EmmanFulfilled/devops26.git
+  507  git branch -M main
+  508  git push -u origin main
+  509  cd ..
+  510  cd devops26; cd ca2
+  511  ls
+  512  c
+  513  gh auth status
+  514  c
+  515  git clone https://github.com/pearse1104/devopsCA2q1.git
+  516  cd devopsCA2q1
+  517  l
+  518  cd ..
+  519  git init
+  520  mkdir DevOpsCA2q1
+  521  cd DevOpsCA2q1
+  522  echo "# DevOpsCA2q1" >> README.md
+  523  git init
+  524  git add README.md
+  525  git commit -m "first commit"
+  526  git branch -M main
+  527  git remote add origin https://github.com/EmmanFulfilled/DevOpsCA2q1.git
+  528  git status
+  529  l
+  530  cd ..
+  531  ls
+  532  cd devopsCA2q1 ; ls; cd ..
+  533  cd devopsCA2q1; mv cicd.yml ../ DevOpsCA2q1
+  534  cd devopsCA2q1; mv cicd.yml ../DevOpsCA2q1
+  535  cd devopsCA2q1; mv cicd.yml ~/DevOpsCA2q1
+  536  ls
+  537  cd ..
+  538  ls
+  539  cd D*
+  540  ls
+  541  cd ..
+  542  ls
+  543  cd devopsCA2q1; mv index.html ~/DevOpsCA2q1
+  544  cd ..
+  545  cd D*
+  546  ls
+  547  cd ..
+  548  cd d*
+  549  ls
+  550  cd ..; ls
+  551  cd ..
+  552  ls
+  553  rm DevOpsCA2q1
+  554  cd ..
+  555  ~
+  556  cd ~
+  557  ls
+  558  cd devops26
+  559  cd ca2
+  560  ls 
+  561  cd ..
+  562  gti clone https://github.com/pearse1104/devopsCA2q1.git
+  563  git clone https://github.com/pearse1104/devopsCA2q1.git
+  564  cd de*
+  565  ls
+  566  git init
+  567  git remote set-url origin https://github.com/EmmanFulfilled/DevOpsCA2q1.git
+  568  ls
+  569  git init
+  570  gti status
+  571  git status
+  572  git push -u origin main
+  573  nano c*
+  574  cat c*
+  575  l
+  576  nano i*
+  577  cat i*
+  578  mkdir -p .github/workflows
+  579  gti mv cicd.yml ..github/workflows/cicd.yml
+  580  git mv cicd.yml ..github/workflows/cicd.yml
+  581  ls
+  582  git mv cicd.yml .github/workflows/cicd.yml
+  583  git commit -am "move yml to right environ"
+  584  git push origin main
+  585  echo "" >> index.html
+  586  git commit -am "html update"
+  587  git push origin main
+  588  nano .github/workflows/cicd.yml
+  589  git commit -am "cicd update"
+  590  git push origin mian
+  591  git push origin main
+  592  nano .github/workflows/cicd.yml
+  593  nano inde*
+  594  git commit -am "cicd update"
+  595  git push origin main
+  596  whoami
+  597  whoami > Me.txt
+  598  history > history.txt
